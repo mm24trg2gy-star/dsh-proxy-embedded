@@ -1,0 +1,81 @@
+name: 🐞 报告一个问题
+description: 起不来、连不上、web_fetch 还是失败，都走这里
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **贴之前请先遮盖**：订阅链接、日志里的用户名 / 目录路径都可能出现，issue 是公开的。
+        面板上的状态截图（相位 / 端口 / 节点数 / 内核路径）比文字描述有用得多。
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      placeholder: 0.2.5
+    validations:
+      required: true
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      placeholder: 0.2.2-rc.5
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kernel
+    attributes:
+      label: 内核来源
+      options:
+        - 复用 Clash Verge 的 verge-mihomo.exe
+        - 自己放进 bin/ 的 mihomo.exe
+        - 面板里下载的
+        - 还没有内核
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 期望什么 / 实际什么；面板上显示到哪个相位就停住了
+      placeholder: 点启动后相位停在 dns-wait，端口没监听
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 设置 → 内嵌代理，粘贴订阅
+        2. 点启动
+        3. 面板显示「failed」，web_fetch 仍然失败
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志 / 错误
+      description: |
+        `%USERPROFILE%\.dsh\proxy-embedded\logs\` 里最新的日志最后 30 行；
+        或面板上的错误文案
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 订阅链接已打码
+          required: true
+        - label: 我看了 README 的「适用范围与限制」（接口 401/403 或 503 都是设计如此）
+          required: true
+        - label: 我试过重启 DSH
+          required: false

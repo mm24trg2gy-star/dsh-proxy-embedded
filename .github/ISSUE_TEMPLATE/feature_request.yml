@@ -1,0 +1,26 @@
+name: 💡 提个需求
+description: 想要新的订阅格式、内核来源或开关
+title: "[feat] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: pain
+    attributes:
+      label: 你遇到的麻烦
+      description: 先讲场景——比如「机场只给 sing-box 订阅」，比「支持 sing-box」有用
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你希望它怎么做
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternative
+    attributes:
+      label: 你现在的临时办法
+    validations:
+      required: false
