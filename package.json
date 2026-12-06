@@ -1,6 +1,6 @@
 {
   "name": "dsh-proxy-embedded",
-  "version": "0.2.6",
+  "version": "0.1.16",
   "description": "粘贴订阅链接即用：插件复用本机已有的 mihomo 内核（或让你指定 / 下载一份），把 DSH 出站（含 web_fetch）接管过去，不用再单独开 Clash。支持 Clash / V2Ray / Shadowrocket / sing-box / Surge 订阅。 / Paste a subscription link; the plugin reuses (or lets you provide) a local mihomo core and routes DSH outbound, including web_fetch, through it — no separate Clash client needed.",
   "type": "module",
   "main": "lib/index.js",
