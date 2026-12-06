@@ -141,6 +141,15 @@ POST /proxy-embedded/api  {"action":"save","link":"https://...","port":7899}
 | `kernelPath` | 空 | 自定义 mihomo 路径，空则自动发现 |
 | `noProxy` | 空 | 直连后缀（逗号分隔） |
 
+## 不再监听 1053（1.0.0 起）
+
+插件生成的配置里不再包含 `dns.listen`，所以它**不会占 1053**，也不会和 Clash 抢同一个 DNS 门牌。`dns.enable`、`default-nameserver`、`nameserver`、`fallback` 全部保留，内核自己解析域名照常。
+
+- **想恢复 DNS 入站监听**：**改配置没用**——插件每次启动都会重新生成配置并删掉 `listen`。只能用下面两种方式：
+  - 装回 **0.2.5**；
+  - 或自己改 `lib/convert.js`，去掉那行 `delete doc.dns.listen`。
+- 适用场景：只有 TUN 或局域网设备需要来查这台机器的 DNS 时才需要它；DSH 本身走隧道，不需要。
+
 ## 安全
 
 - **入口只对 DSH 会话开放**：handler 第一层先过宿主准入（`ctx.connection.requestRejection`），再叠加插件的回环 / Origin / JSON 校验；本机其他程序、普通网页一律被拒
